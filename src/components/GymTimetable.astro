@@ -1,0 +1,64 @@
+---
+/* Class timetable filter by day and type (Bulma-styled). Data injected at build time. */
+const CLASSES = [{"name": "Power Hour", "type": "Strength", "day": "Mon", "time": "6:00 AM", "coach": "Arjun Shetty", "level": "All levels", "spots": 8}, {"name": "Sunrise Yoga Flow", "type": "Yoga", "day": "Mon", "time": "7:00 AM", "coach": "Divya Menon", "level": "All levels", "spots": 12}, {"name": "HIIT Blast", "type": "HIIT", "day": "Mon", "time": "6:30 PM", "coach": "Marcus D'Costa", "level": "Intermediate", "spots": 5}, {"name": "Spin & Sweat", "type": "Cardio", "day": "Mon", "time": "7:30 PM", "coach": "Riya Thomas", "level": "All levels", "spots": 6}, {"name": "Deadlift Club", "type": "Strength", "day": "Tue", "time": "6:00 AM", "coach": "Arjun Shetty", "level": "Intermediate", "spots": 6}, {"name": "Boxing Basics", "type": "Boxing", "day": "Tue", "time": "7:00 AM", "coach": "Kabir Anand", "level": "Beginner", "spots": 10}, {"name": "Core Crusher", "type": "HIIT", "day": "Tue", "time": "12:30 PM", "coach": "Marcus D'Costa", "level": "All levels", "spots": 9}, {"name": "Power Yoga", "type": "Yoga", "day": "Tue", "time": "6:30 PM", "coach": "Divya Menon", "level": "Intermediate", "spots": 4}, {"name": "HYROX Prep", "type": "Strength", "day": "Wed", "time": "6:00 AM", "coach": "Marcus D'Costa", "level": "Advanced", "spots": 3}, {"name": "Mobility & Stretch", "type": "Yoga", "day": "Wed", "time": "8:00 AM", "coach": "Divya Menon", "level": "All levels", "spots": 14}, {"name": "Sprint Intervals", "type": "Cardio", "day": "Wed", "time": "6:30 PM", "coach": "Riya Thomas", "level": "Intermediate", "spots": 7}, {"name": "Kettlebell Strength", "type": "Strength", "day": "Thu", "time": "7:00 AM", "coach": "Arjun Shetty", "level": "All levels", "spots": 8}, {"name": "Boxing Conditioning", "type": "Boxing", "day": "Thu", "time": "6:30 PM", "coach": "Kabir Anand", "level": "Intermediate", "spots": 5}, {"name": "Sunset Yoga", "type": "Yoga", "day": "Thu", "time": "7:30 PM", "coach": "Divya Menon", "level": "All levels", "spots": 11}, {"name": "Full-Body Strength", "type": "Strength", "day": "Fri", "time": "6:00 AM", "coach": "Arjun Shetty", "level": "All levels", "spots": 9}, {"name": "HIIT Blast", "type": "HIIT", "day": "Fri", "time": "7:00 AM", "coach": "Marcus D'Costa", "level": "Intermediate", "spots": 6}, {"name": "Spin & Sweat", "type": "Cardio", "day": "Fri", "time": "6:30 PM", "coach": "Riya Thomas", "level": "All levels", "spots": 2}, {"name": "Community Workout", "type": "Strength", "day": "Sat", "time": "8:00 AM", "coach": "All coaches", "level": "All levels", "spots": 20}, {"name": "Weekend Yoga", "type": "Yoga", "day": "Sat", "time": "9:30 AM", "coach": "Divya Menon", "level": "All levels", "spots": 15}, {"name": "Open Mat Boxing", "type": "Boxing", "day": "Sat", "time": "11:00 AM", "coach": "Kabir Anand", "level": "All levels", "spots": 12}, {"name": "Recovery Sunday", "type": "Yoga", "day": "Sun", "time": "9:00 AM", "coach": "Divya Menon", "level": "All levels", "spots": 16}];
+const days = ['All', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const types = ['All', 'Strength', 'HIIT', 'Yoga', 'Cardio', 'Boxing'];
+---
+<div>
+  <div class="buttons is-centered mb-3" id="gym-days">
+    {days.map((d) => (<button type="button" data-day={d} class="gym-day button">{d === 'All' ? 'All days' : d}</button>))}
+  </div>
+  <div class="buttons is-centered mb-5" id="gym-types">
+    {types.map((t) => (<button type="button" data-type={t} class="gym-type button">{t === 'All' ? 'All types' : t}</button>))}
+  </div>
+  <p class="has-text-centered mb-4"><strong id="gym-count"></strong> classes match your filters.</p>
+  <div id="gym-grid" class="columns is-multiline"></div>
+  <p id="gym-empty" class="has-text-centered py-6" style="display:none;">No classes match — try another day or type.</p>
+</div>
+<script define:vars={{ CLASSES }}>
+  (function () {
+    var day = 'All', type = 'All';
+    var grid = document.getElementById('gym-grid');
+    function render() {
+      var list = CLASSES.filter(function (c) {
+        return (day === 'All' || c.day === day) && (type === 'All' || c.type === type);
+      });
+      grid.innerHTML = '';
+      document.getElementById('gym-count').textContent = list.length;
+      document.getElementById('gym-empty').style.display = list.length ? 'none' : 'block';
+      list.forEach(function (c) {
+        var col = document.createElement('div');
+        col.className = 'column is-4';
+        col.innerHTML =
+          '<div class="box aw-card"><div class="is-flex is-justify-content-space-between is-align-items-center">' +
+          '<span class="tag is-primary">' + c.type + '</span>' +
+          '<span class="tag is-success">' + c.spots + ' spots left</span></div>' +
+          '<h3 class="title is-5 mt-3">' + c.name + '</h3>' +
+          '<p>' + c.day + ' · ' + c.time + '</p>' +
+          '<p class="aw-form-note">Coach ' + c.coach + ' · ' + c.level + '</p>' +
+          '<button type="button" class="book-btn button is-primary is-fullwidth mt-4">Book this class</button></div>';
+        grid.appendChild(col);
+      });
+    }
+    function markActive(sel, attr, val) {
+      document.querySelectorAll(sel).forEach(function (b) {
+        var on = b.dataset[attr] === val;
+        b.classList.toggle('is-primary', on);
+        b.classList.toggle('is-outlined', !on);
+      });
+    }
+    render(); markActive('.gym-day', 'day', 'All'); markActive('.gym-type', 'type', 'All');
+    document.getElementById('gym-days').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-day]'); if (!b) return;
+      day = b.dataset.day; markActive('.gym-day', 'day', day); render();
+    });
+    document.getElementById('gym-types').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-type]'); if (!b) return;
+      type = b.dataset.type; markActive('.gym-type', 'type', type); render();
+    });
+    grid.addEventListener('click', function (e) {
+      var b = e.target.closest('.book-btn'); if (!b || b.disabled) return;
+      b.textContent = 'Booked — see you there!'; b.disabled = true;
+    });
+  })();
+</script>

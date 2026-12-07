@@ -1,0 +1,17 @@
+---
+import CtaBand from '../components/CtaBand.astro';
+import PageHero from '../components/PageHero.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="FAQ" description="Frequently asked questions about IronPulse Gym — trials, memberships, freezing, personal training and parking.">
+  <PageHero eyebrow="FAQ" title="Frequently asked questions" subtitle="Everything people usually ask us. Still unsure? Call +91 80 4965 7788 or write to train@ironpulse.fit." compact />
+
+  <section class="section aw-section">
+    <div class="container" style="max-width: 760px;">
+<div class="box aw-card mb-4"><details><summary class="has-text-weight-semibold is-size-5" style="cursor:pointer;">Can I try before joining?</summary><p class="mt-3">Yes — your first session is free, including a class of your choice and a tour. Book through the classes page or call us. No card details are taken.</p></details></div><div class="box aw-card mb-4"><details><summary class="has-text-weight-semibold is-size-5" style="cursor:pointer;">I have never trained before. Is this gym for me?</summary><p class="mt-3">About 40% of our members had never trained when they joined. Every new member gets a movement screening, a starter program and a coach check-in at weeks 2 and 6.</p></details></div><div class="box aw-card mb-4"><details><summary class="has-text-weight-semibold is-size-5" style="cursor:pointer;">What is included in membership?</summary><p class="mt-3">All classes, open gym, sauna, ice bath, mobility zone, locker and shower facilities, the starter nutrition consult, and the member app with your programming.</p></details></div><div class="box aw-card mb-4"><details><summary class="has-text-weight-semibold is-size-5" style="cursor:pointer;">Can I freeze my membership?</summary><p class="mt-3">Yes — up to 4 weeks a year for travel or injury, free on annual plans and ₹499 per freeze on monthly plans. Just tell us 48 hours ahead.</p></details></div><div class="box aw-card mb-4"><details><summary class="has-text-weight-semibold is-size-5" style="cursor:pointer;">Do you offer personal training?</summary><p class="mt-3">Yes, one-to-one coaching from ₹1,200 per session, or small-group (max 4) from ₹600 per session. Your first PT taster session is ₹499.</p></details></div><div class="box aw-card mb-4"><details><summary class="has-text-weight-semibold is-size-5" style="cursor:pointer;">Is there parking?</summary><p class="mt-3">Yes — basement parking for 40 two-wheelers and 15 cars, plus a cycle stand. The gym is 300 m from Indiranagar metro station.</p></details></div>
+    </div>
+  </section>
+
+  <CtaBand eyebrow="Still curious?" title="Come and see the gym." text="Drop in ten minutes before any class and ask for the front desk." />
+</BaseLayout>

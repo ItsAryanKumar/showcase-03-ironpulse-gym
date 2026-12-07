@@ -1,0 +1,67 @@
+---
+import CtaBand from '../components/CtaBand.astro';
+import PageHero from '../components/PageHero.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Pricing"
+  description="IronPulse membership plans: Essential, All-Access and Couple. Monthly or yearly — no joining fee this month."
+>
+  <PageHero
+    eyebrow="Pricing"
+    title="Membership plans"
+    subtitle="No joining fee this month. Every plan includes all classes, sauna & ice bath. Pause anytime on annual plans."
+    compact
+  />
+
+  <section class="section aw-section">
+    <div class="container">
+      <div class="buttons is-centered mb-6" id="billing-toggle">
+        <button type="button" class="button is-primary" data-billing="monthly">Monthly</button>
+        <button type="button" class="button is-outlined" data-billing="yearly">Yearly · 2 months free</button>
+      </div>
+      <div class="columns" style="--column-gap: 1.5rem">
+<div class="column is-4"><div class="box aw-card aw-plan"><h3 class="title is-4">Essential</h3><p class="aw-price mb-2">₹<span data-price data-monthly="2,999" data-yearly="29,990">2,999</span> <span data-period data-monthly="per month" data-yearly="per year">per month</span></p><p class="mb-4">Open gym plus classes, for the regular trainer.</p><ul class="aw-check-list mb-4"><li>Open gym access, 05:30–22:00</li><li>20 group classes a month</li><li>Locker room & showers</li><li>Starter nutrition consult</li><li>Free trial class</li></ul><a class="button is-fullwidth is-outlined" href="/contact">Start with Essential</a></div></div><div class="column is-4"><div class="box aw-card aw-plan is-highlighted"><div class="aw-plan-badge">Most popular</div><h3 class="title is-4">All-Access</h3><p class="aw-price mb-2">₹<span data-price data-monthly="4,999" data-yearly="49,990">4,999</span> <span data-period data-monthly="per month" data-yearly="per year">per month</span></p><p class="mb-4">Our most popular plan — everything, unlimited, anytime.</p><ul class="aw-check-list mb-4"><li>Unlimited open gym access</li><li>Unlimited group classes</li><li>Sauna & ice bath included</li><li>Monthly body-composition scan</li><li>Quarterly program review with a coach</li><li>2 guest passes a month</li><li>Free membership freeze (4 weeks/year)</li></ul><a class="button is-fullwidth is-primary" href="/contact">Start with All-Access</a></div></div><div class="column is-4"><div class="box aw-card aw-plan"><h3 class="title is-4">Couple / Family</h3><p class="aw-price mb-2">₹<span data-price data-monthly="7,999" data-yearly="79,990">7,999</span> <span data-period data-monthly="per month" data-yearly="per year">per month</span></p><p class="mb-4">Two members, one plan — train together, save together.</p><ul class="aw-check-list mb-4"><li>Everything in All-Access × 2</li><li>Shared PT discount (20% off)</li><li>Family challenge entries</li><li>Kids' fitness workshop access</li><li>Priority class booking</li></ul><a class="button is-fullwidth is-outlined" href="/contact">Start with Couple / Family</a></div></div>
+      </div>
+      <div class="content has-text-centered mt-6">
+        <p>
+          <strong>Personal training:</strong> one-to-one from ₹1,200 per session, small-group (max 4) from
+          ₹600 per session. Your first PT taster session is ₹499.
+        </p>
+        <p>
+          <strong>Freeze policy:</strong> up to 4 weeks a year for travel or injury — free on annual plans,
+          ₹499 per freeze on monthly plans. Just tell us 48 hours ahead.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    eyebrow="Not sure which plan?"
+    title="Book a free class and decide later."
+    text="Try the floor first. Our coaches will happily recommend the right starting point."
+  />
+</BaseLayout>
+
+<script>
+  (function () {
+    function setBilling(mode) {
+      document.querySelectorAll('[data-price]').forEach(function (el) {
+        el.textContent = mode === 'monthly' ? el.dataset.monthly : el.dataset.yearly;
+      });
+      document.querySelectorAll('[data-period]').forEach(function (el) {
+        el.textContent = mode === 'monthly' ? el.dataset.monthly : el.dataset.yearly;
+      });
+      document.querySelectorAll('#billing-toggle .button').forEach(function (b) {
+        var on = b.dataset.billing === mode;
+        b.classList.toggle('is-primary', on);
+        b.classList.toggle('is-outlined', !on);
+      });
+    }
+    document.getElementById('billing-toggle').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-billing]');
+      if (b) setBilling(b.dataset.billing);
+    });
+  })();
+</script>
